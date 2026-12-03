@@ -160,3 +160,33 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2; lett
 .post .comments blockquote { background: var(--paper); }
 @media (max-width: 600px) { .post { margin-top: 0; border-radius: 0; border-left: 0; border-right: 0; } }
 .rtl-head { text-align: right; }
+
+/* memory box */
+.memory-box { margin-bottom: 64px; }
+.mb-inner { display: grid; grid-template-columns: 280px 1fr; gap: 28px; align-items: center; background: var(--paper-2);
+  border: 1px solid var(--rule); border-radius: 14px; padding: 28px; }
+.mb-label h2 { margin: 0 0 6px; font-size: 28px; }
+.mb-label .tile-urdu { text-align: left; margin: 0; }
+.mb-sub { color: var(--ink-soft); font-size: 15.5px; margin: 0 0 16px; }
+.mb-next { background: var(--accent); color: #fff; border: 0; border-radius: 999px; padding: 10px 18px; font: 600 15px var(--sans); cursor: pointer; }
+.mb-next:hover { background: var(--accent-2); }
+.mb-card { display: grid; grid-template-columns: 1fr; background: #fff; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden;
+  color: var(--ink); text-decoration: none; min-height: 200px; }
+.mb-card.has-img { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+.mb-card:hover h3 { color: var(--accent); }
+.mb-img img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 220px; }
+.mb-text { padding: 20px 22px; display: flex; flex-direction: column; }
+.mb-text h3 { margin: 6px 0 10px; font-size: 24px; }
+.mb-text h3[lang="ur"] { font: 600 24px/2 var(--urdu); text-align: right; }
+.mb-text .excerpt { -webkit-line-clamp: 4; }
+.mb-text .excerpt[lang="ur"] { text-align: right; line-height: 2.1; }
+.mb-card.photo { position: relative; }
+.mb-card.photo img { width: 100%; max-height: 420px; object-fit: cover; display: block; }
+.mb-cap { position: absolute; left: 12px; bottom: 12px; background: rgba(20,14,10,.65); color: #fff; font-size: 14px; padding: 4px 12px; border-radius: 999px; }
+.mb-card.in { animation: mbIn .35s ease; }
+@keyframes mbIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 820px) {
+  .mb-inner { grid-template-columns: 1fr; padding: 20px; }
+  .mb-card.has-img { grid-template-columns: 1fr; }
+  .mb-img img { min-height: 0; aspect-ratio: 16/9; }
+}

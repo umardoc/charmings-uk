@@ -24,9 +24,21 @@ permalink: /
   {% endfor %}
 </section>
 
+<section class="wrap memory-box" id="memory-box" hidden>
+  <div class="mb-inner">
+    <div class="mb-label">
+      <p class="tile-urdu" dir="rtl" lang="ur">یادوں کا صندوق</p>
+      <h2>From the memory box</h2>
+      <p class="mb-sub">A random piece from our archive, different every visit.</p>
+      <button type="button" class="mb-next">Show me another →</button>
+    </div>
+    <a class="mb-card" href="#"></a>
+  </div>
+</section>
+
 <section class="wrap">
-  <div class="section-head"><h2>Latest from the family</h2><a href="/blog/">All writing →</a></div>
+  <div class="section-head"><h2>From every corner</h2><a href="/blog/">All writing →</a></div>
   <div class="grid">
-    {% for p in collections.posts | limit(9) %}{{ card(p) }}{% endfor %}
+    {% for p in collections.posts | onePerSection(["pmc-legends", "charming-pearls", "imaniyat", "charming-shairi", "quran", "travel", "guftgu", "charming-audio", "photography", "living", "charming-recipies", "charming-projects", "uncategorized"]) | limit(6) %}{{ card(p) }}{% endfor %}
   </div>
 </section>

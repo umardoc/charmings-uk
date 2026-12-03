@@ -35,6 +35,17 @@ export default function (eleventyConfig) {
     posts.filter((p) => (p.data.categories || []).some((c) => c.slug === slug))
   );
   eleventyConfig.addFilter("byAuthor", (posts, slug) => posts.filter((p) => p.data.authorSlug === slug));
+  // newest piece from each section, never the same post twice and, where possible, a different writer each time
+  eleventyConfig.addFilter("onePerSection", (posts, slugs) => {
+    const seen = new Set(), writers = new Set(), out = [];
+    const inCat = (x, slug) => (x.data.categories || []).some((c) => c.slug === slug);
+    for (const slug of slugs) {
+      const pool = posts.filter((x) => !seen.has(x.url) && inCat(x, slug));
+      const p = pool.find((x) => !writers.has(x.data.authorSlug)) || null;
+      if (p) { seen.add(p.url); writers.add(p.data.authorSlug); out.push(p); }
+    }
+    return out;
+  });
   eleventyConfig.addFilter("limit", (arr, n) => arr.slice(0, n));
   eleventyConfig.addFilter("readableDate", (d) =>
     new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })
