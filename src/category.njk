@@ -1,0 +1,22 @@
+---
+layout: base.njk
+pagination:
+  data: collections.categories
+  size: 1
+  alias: cat
+eleventyComputed:
+  title: "{{ cat.name }}"
+permalink: "/category/{{ cat.slug }}/"
+---
+{% from "card.njk" import card %}
+{% set intro = null %}
+{% for s in site.sections %}{% if s.slug == cat.slug %}{% set intro = s %}{% endif %}{% endfor %}
+<section class="wrap page-head">
+  {% if intro %}<p class="tile-urdu" dir="rtl" lang="ur">{{ intro.urdu }}</p>{% endif %}
+  <h1>{{ cat.name }}</h1>
+  {% if intro %}<p>{{ intro.blurb }}</p>{% endif %}
+  <p class="meta">{{ cat.posts.length }} {{ "piece" if cat.posts.length == 1 else "pieces" }}</p>
+</section>
+<section class="wrap"><div class="grid">
+  {% for p in cat.posts %}{{ card(p, false) }}{% endfor %}
+</div></section>

@@ -1,0 +1,24 @@
+{
+  "title": "Charmings PMC 99",
+  "tagline": "It's a family thing…",
+  "url": "https://charmings.uk",
+  "hero": "/wp-content/uploads/2018/10/WhatsApp-Image-2018-06-17-at-14.04.22.jpg",
+  "nav": [
+    { "label": "PMC Legends", "url": "/category/pmc-legends/" },
+    { "label": "Pearls", "url": "/category/charming-pearls/" },
+    { "label": "Imaniyat", "url": "/category/imaniyat/" },
+    { "label": "Shairi", "url": "/category/charming-shairi/" },
+    { "label": "Quran", "url": "/quran-chanda/" },
+    { "label": "Audio", "url": "/charming_audio/" },
+    { "label": "Gallery", "url": "/memories/" },
+    { "label": "All writing", "url": "/blog/" }
+  ],
+  "sections": [
+    { "name": "PMC Legends", "urdu": "پی ایم سی کی یادیں", "slug": "pmc-legends", "url": "/category/pmc-legends/", "blurb": "A collection of memories – legends shared by sweet charmings about their PMC life." },
+    { "name": "Charming Pearls", "urdu": "موتی", "slug": "charming-pearls", "url": "/category/charming-pearls/", "blurb": "Pieces of writing, and conversations about life's random topics." },
+    { "name": "Imaniyat", "urdu": "ایمانیات", "slug": "imaniyat", "url": "/category/imaniyat/", "blurb": "Discussions about iman – iman boosters, to learn and to share." },
+    { "name": "Charming Shairi", "urdu": "شاعری", "slug": "charming-shairi", "url": "/category/charming-shairi/", "blurb": "Charming shairi by charming shairs – a bouquet of poetry." },
+    { "name": "Charming Audio", "urdu": "آواز", "slug": "charming-audio", "url": "/charming_audio/", "blurb": "Audio recordings by charming fellows." },
+    { "name": "Gallery", "urdu": "تصویریں", "slug": "gallery", "url": "/memories/", "blurb": "Photos shared by charming fellows – home and away." }
+  ]
+}

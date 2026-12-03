@@ -1,0 +1,12 @@
+---
+pagination:
+  data: redirects
+  size: 1
+  alias: from
+permalink: "{{ from }}index.html"
+eleventyExcludeFromCollections: true
+---
+<!DOCTYPE html><meta charset="utf-8"><title>Moved</title>
+<meta http-equiv="refresh" content="0; url={{ redirects[from] }}">
+<link rel="canonical" href="{{ redirects[from] }}">
+<p>This page has moved to <a href="{{ redirects[from] }}">{{ redirects[from] }}</a>.</p>

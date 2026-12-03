@@ -1,0 +1,32 @@
+---
+layout: base.njk
+title: Charmings PMC 99
+permalink: /
+---
+{% from "card.njk" import card %}
+<section class="hero" style="--hero: url('{{ site.hero }}')">
+  <div class="hero-inner wrap">
+    <p class="hero-urdu" dir="rtl" lang="ur">خوش آمدید</p>
+    <h1>{{ site.title }}</h1>
+    <p class="hero-tag">{{ site.tagline }}</p>
+  </div>
+</section>
+
+<section class="wrap sections">
+  {% for s in site.sections %}
+  {% set n = (collections.posts | inCategory(s.slug)).length %}
+  <a class="tile" href="{{ s.url }}">
+    <span class="tile-urdu" dir="rtl" lang="ur">{{ s.urdu }}</span>
+    <h2>{{ s.name }}</h2>
+    <p>{{ s.blurb }}</p>
+    <span class="tile-count">{% if s.slug == "gallery" %}{{ gallery.length }} photos{% elif n %}{{ n }} {{ "piece" if n == 1 else "pieces" }}{% else %}Listen{% endif %} →</span>
+  </a>
+  {% endfor %}
+</section>
+
+<section class="wrap">
+  <div class="section-head"><h2>Latest from the family</h2><a href="/blog/">All writing →</a></div>
+  <div class="grid">
+    {% for p in collections.posts | limit(9) %}{{ card(p) }}{% endfor %}
+  </div>
+</section>

@@ -1,0 +1,28 @@
+---
+layout: base.njk
+---
+<article class="post wrap narrow">
+  <header class="post-head">
+    {% if categories.length %}<p class="kicker">{% for c in categories %}<a href="/category/{{ c.slug }}/">{{ c.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+    <h1 {% if titleRtl %}dir="rtl" lang="ur" class="urdu-title"{% endif %}>{{ title }}</h1>
+    <p class="byline">By <a href="/author/{{ authorSlug }}/">{{ author }}</a> · <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time></p>
+  </header>
+  <div class="prose{% if rtl %} rtl{% endif %}" {% if rtl %}dir="rtl" lang="ur"{% endif %}>
+{{ content | safe }}
+  </div>
+  {% if labels.length %}<p class="labels">{% for t in labels %}<span>{{ t }}</span>{% endfor %}</p>{% endif %}
+  {% if comments.length %}
+  <section class="comments">
+    <h2>From the old site's comments</h2>
+    {% for c in comments %}
+    <blockquote><p>{{ c.text }}</p><footer>{{ c.author }} · {{ c.date | readableDate }}</footer></blockquote>
+    {% endfor %}
+  </section>
+  {% endif %}
+  {% set newer = collections.posts | getPreviousCollectionItem(page) %}
+  {% set older = collections.posts | getNextCollectionItem(page) %}
+  <nav class="pager">
+    {% if older %}<a href="{{ older.url }}" class="older">← <span>{{ older.data.title }}</span></a>{% else %}<span></span>{% endif %}
+    {% if newer %}<a href="{{ newer.url }}" class="newer"><span>{{ newer.data.title }}</span> →</a>{% endif %}
+  </nav>
+</article>

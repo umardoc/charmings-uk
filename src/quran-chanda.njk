@@ -1,0 +1,18 @@
+---
+layout: base.njk
+title: Quran – Bitesize
+permalink: /quran-chanda/
+---
+<section class="wrap narrow page-head">
+  <p class="tile-urdu" dir="rtl" lang="ur">قرآن</p>
+  <h1>Quran – Bitesize</h1>
+  <p>Urdu brief translations of the Quran by Chanda Qaisar. These were shared on our WhatsApp group at different times. Chanda has been on a journey of learning the Quran and wrote these short, bitesize translations for her own learning. We are grateful to her for sharing her learning with us. May Allah help her on her path.</p>
+  <p class="urdu-line" dir="rtl" lang="ur">اللہ ھم سب کو قرآن پڑھنے، سمجھنے اور اس پر عمل کرنے والا بنائے۔۔ آمین</p>
+</section>
+<section class="wrap narrow">
+  <ul class="surahs" dir="rtl" lang="ur">
+  {% for p in collections.posts | inCategory("quran") | reverse %}
+    <li><a href="{{ p.url }}">{{ p.data.title }}</a><span class="meta" dir="ltr">{{ p.data.author }}</span></li>
+  {% endfor %}
+  </ul>
+</section>

@@ -1,0 +1,18 @@
+---
+layout: base.njk
+title: All writing
+permalink: /blog/
+---
+<section class="wrap narrow page-head">
+  <h1>All writing</h1>
+  <p>Here you will find everything from our amazing – and of course charming – writers. Have fun!</p>
+</section>
+<section class="wrap narrow">
+  {% set lastYear = "" %}
+  {% for p in collections.posts %}
+    {% set y = p.date | year %}
+    {% if y != lastYear %}{% if lastYear %}</ul>{% endif %}<h2 class="year">{{ y }}</h2><ul class="list">{% set lastYear = y %}{% endif %}
+    <li class="{% if p.data.titleRtl %}rtl{% endif %}"><a href="{{ p.url }}" {% if p.data.titleRtl %}dir="rtl" lang="ur"{% endif %}>{{ p.data.title }}</a><span class="meta">{{ p.data.author }}{% if p.data.categories.length %} · {{ p.data.categories[0].name }}{% endif %}</span></li>
+  {% endfor %}
+  </ul>
+</section>

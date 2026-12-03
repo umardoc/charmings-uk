@@ -1,0 +1,15 @@
+---
+layout: base.njk
+title: Charming Gallery
+permalink: /memories/
+---
+<section class="wrap page-head">
+  <p class="tile-urdu" dir="rtl" lang="ur">تصویریں</p>
+  <h1>Charming Gallery</h1>
+  <p>Photos shared by charming fellows – home and away. Tap any photo to see it larger.</p>
+</section>
+<section class="wrap">
+  <div class="masonry">
+    {% for g in gallery %}<a href="{{ g.full }}" class="gl"><img src="{{ g.thumb }}" alt="Charmings memory {{ loop.index }}" loading="lazy"></a>{% endfor %}
+  </div>
+</section>
