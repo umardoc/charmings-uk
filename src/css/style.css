@@ -153,3 +153,10 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2; lett
 .foot p { margin: 4px 0; }
 
 .page-head .tile-urdu { text-align: left; margin: 0; }
+
+/* posts: centred white "page" on the paper background */
+.post { background: #fff; border: 1px solid var(--rule); border-radius: 12px; margin-top: 36px; margin-bottom: 64px;
+  padding: 40px clamp(20px, 5vw, 56px) 48px; box-shadow: 0 12px 34px -24px rgba(60,40,20,.45); }
+.post .comments blockquote { background: var(--paper); }
+@media (max-width: 600px) { .post { margin-top: 0; border-radius: 0; border-left: 0; border-right: 0; } }
+.rtl-head { text-align: right; }

@@ -2,7 +2,7 @@
 layout: base.njk
 ---
 <article class="post wrap narrow">
-  <header class="post-head">
+  <header class="post-head{% if titleRtl %} rtl-head{% endif %}">
     {% if categories.length %}<p class="kicker">{% for c in categories %}<a href="/category/{{ c.slug }}/">{{ c.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
     <h1 {% if titleRtl %}dir="rtl" lang="ur" class="urdu-title"{% endif %}>{{ title }}</h1>
     <p class="byline">By <a href="/author/{{ authorSlug }}/">{{ author }}</a> · <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time></p>
