@@ -4,11 +4,40 @@ title: Charmings PMC 99
 permalink: /
 ---
 {% from "card.njk" import card %}
-<section class="hero" style="--hero: url('{{ site.hero }}')">
-  <div class="hero-inner wrap">
-    <p class="hero-urdu" dir="rtl" lang="ur">خوش آمدید</p>
+<section class="hero2">
+  <div class="wrap hero2-head">
+    <p class="hero-urdu" dir="rtl" lang="ur">خوش آمدید، چارمنگز!</p>
     <h1>{{ site.title }}</h1>
-    <p class="hero-tag">{{ site.tagline }}</p>
+    <p class="hero-tag">PMC Session 1993–99 · {{ site.tagline }}</p>
+  </div>
+  <div class="wrap">
+    <div class="slides" aria-roledescription="carousel" aria-label="Group photos">
+      {% for sl in site.slides %}
+      <figure class="slide{% if loop.first %} on{% endif %}" style="--bg: url('{{ sl.src }}')">
+        <img src="{{ sl.src }}" alt="{{ sl.caption }}" {% if not loop.first %}loading="lazy"{% endif %}>
+        <figcaption>{{ sl.caption }}</figcaption>
+      </figure>
+      {% endfor %}
+      <button class="sl-prev" aria-label="Previous photo">‹</button>
+      <button class="sl-next" aria-label="Next photo">›</button>
+      <div class="sl-dots">{% for sl in site.slides %}<button aria-label="Photo {{ loop.index }}"{% if loop.first %} class="on"{% endif %}></button>{% endfor %}</div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap welcome">
+  <div class="welcome-card">
+    <p class="welcome-urdu" dir="rtl" lang="ur">آئیے، بیٹھیے، چائے پیجیے — اور یادیں تازہ کیجیے۔</p>
+    <h2>Welcome, Charmings!</h2>
+    <p>Once upon a time we were young, slim, and completely sure we would never forget the Krebs cycle. Some thirty years later the hairlines have retreated, the reading glasses have arrived, and the Krebs cycle left without saying goodbye. But the friendships? Still in excellent health – no prescription required.</p>
+    <div class="more" id="welcome-more">
+    <p>This is our little corner of the internet: for hostel legends and lecture-hall memories, poetry and pearls of wisdom, photos from every get-together, and the stories that get funnier (and slightly less accurate) every year.</p>
+    <p>We try to meet once a year, and WhatsApp keeps us talking the rest of the time – usually at 2 a.m., and usually about something nobody can find again. Here, nothing scrolls away.</p>
+    <p>So pull up a chair, pour the chai, and stay a while. Got a memory, a poem or a photo? Send it in.</p>
+    </div>
+    <button type="button" class="more-btn" aria-expanded="false" aria-controls="welcome-more">Read the full note ↓</button>
+    <p class="rx"><strong>Rx:</strong> one visit a week; increase the dose if symptoms of nostalgia persist.</p>
+    <p class="sig">— Umar, on behalf of all the Charmings</p>
   </div>
 </section>
 

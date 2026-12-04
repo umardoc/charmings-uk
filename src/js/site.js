@@ -61,3 +61,34 @@ if (box) {
   fetch("/memory-box.json").then((r) => r.json()).then((d) => { items = d; box.hidden = false; show(); }).catch(() => {});
   box.querySelector(".mb-next").addEventListener("click", show);
 }
+
+// home slideshow
+const deck = document.querySelector(".slides");
+if (deck) {
+  const slides = [...deck.querySelectorAll(".slide")], dots = [...deck.querySelectorAll(".sl-dots button")];
+  let cur = 0, timer;
+  const go = (n) => {
+    slides[cur].classList.remove("on"); dots[cur].classList.remove("on");
+    cur = (n + slides.length) % slides.length;
+    slides[cur].classList.add("on"); dots[cur].classList.add("on");
+  };
+  const play = () => { clearInterval(timer); timer = setInterval(() => go(cur + 1), 6000); };
+  deck.querySelector(".sl-prev").onclick = () => { go(cur - 1); play(); };
+  deck.querySelector(".sl-next").onclick = () => { go(cur + 1); play(); };
+  dots.forEach((d, i) => (d.onclick = () => { go(i); play(); }));
+  deck.addEventListener("mouseenter", () => clearInterval(timer));
+  deck.addEventListener("mouseleave", play);
+  let x0 = null;
+  deck.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+  deck.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); play(); } x0 = null; });
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) play();
+}
+
+// welcome note: short on phones, full on request
+const moreBtn = document.querySelector(".more-btn");
+if (moreBtn) moreBtn.addEventListener("click", () => {
+  const card = moreBtn.closest(".welcome-card");
+  const open = card.classList.toggle("open");
+  moreBtn.setAttribute("aria-expanded", open);
+  moreBtn.textContent = open ? "Show less ↑" : "Read the full note ↓";
+});
