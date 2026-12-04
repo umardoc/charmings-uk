@@ -209,8 +209,10 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2; lett
 .sl-prev { left: 12px; } .sl-next { right: 12px; }
 .sl-prev:hover, .sl-next:hover { background: rgba(255,255,255,.32); }
 .sl-dots { position: absolute; right: 16px; bottom: 20px; display: flex; gap: 7px; }
-.sl-dots button { width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; background: rgba(255,255,255,.45); cursor: pointer; }
-.sl-dots button.on { background: #fff; }
+.sl-dots { gap: 0 !important; }
+.sl-dots button { width: 26px; height: 26px; border: 0; padding: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.sl-dots button::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.45); }
+.sl-dots button.on::after { background: #fff; }
 @media (max-width: 600px) { .slides { aspect-ratio: 4 / 3; border-radius: 10px; } .slide figcaption { font-size: 13px; bottom: 40px; } .sl-dots { left: 0; right: 0; justify-content: center; bottom: 14px; } }
 
 /* home: welcome note */
@@ -235,3 +237,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2; lett
   .more-btn { display: inline-block; background: none; border: 0; padding: 0; margin: 0 0 14px; color: var(--accent); font: 600 15.5px var(--sans); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
   .welcome-card .sig { margin-top: 10px; }
 }
+
+.slide picture, .card-img picture { display: contents; }
+.masonry img { height: auto; }
+.mb-card.photo img { height: auto; }

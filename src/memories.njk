@@ -10,6 +10,6 @@ permalink: /memories/
 </section>
 <section class="wrap">
   <div class="masonry">
-    {% for g in gallery %}<a href="{{ g.full }}" class="gl"><img src="{{ g.thumb }}" alt="Charmings memory {{ loop.index }}" loading="lazy"></a>{% endfor %}
+    {% for g in galleryImgs %}<a href="{{ g.full }}" class="gl">{% if g.img %}<picture><source type="image/webp" srcset="{{ g.img.webpSet }}" sizes="(max-width: 600px) 46vw, 280px"><img src="{{ g.img.src }}" width="{{ g.img.width }}" height="{{ g.img.height }}" alt="Charmings memory {{ loop.index }}" loading="lazy" decoding="async"></picture>{% else %}<img src="{{ g.thumb }}" alt="Charmings memory {{ loop.index }}" loading="lazy">{% endif %}</a>{% endfor %}
   </div>
 </section>

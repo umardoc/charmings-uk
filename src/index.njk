@@ -2,6 +2,7 @@
 layout: base.njk
 title: Charmings PMC 99
 permalink: /
+isHome: true
 ---
 {% from "card.njk" import card %}
 <section class="hero2">
@@ -12,15 +13,23 @@ permalink: /
   </div>
   <div class="wrap">
     <div class="slides" aria-roledescription="carousel" aria-label="Group photos">
-      {% for sl in site.slides %}
-      <figure class="slide{% if loop.first %} on{% endif %}" style="--bg: url('{{ sl.src }}')">
-        <img src="{{ sl.src }}" alt="{{ sl.caption }}" {% if not loop.first %}loading="lazy"{% endif %}>
+      {% for sl in heroSlides %}
+      <figure class="slide{% if loop.first %} on{% endif %}" {% if loop.first %}style="--bg: url('{{ sl.blur }}')"{% else %}data-bg="{{ sl.blur }}"{% endif %}>
+        <picture>
+          {% if loop.first %}
+          <source type="image/webp" srcset="{{ sl.img.webpSet }}" sizes="(max-width: 1180px) 96vw, 1100px">
+          <img src="{{ sl.img.src }}" srcset="{{ sl.img.jpegSet }}" sizes="(max-width: 1180px) 96vw, 1100px" width="{{ sl.img.width }}" height="{{ sl.img.height }}" alt="{{ sl.caption }}" fetchpriority="high" decoding="async">
+          {% else %}
+          <source type="image/webp" data-srcset="{{ sl.img.webpSet }}" sizes="(max-width: 1180px) 96vw, 1100px">
+          <img data-src="{{ sl.img.src }}" data-srcset="{{ sl.img.jpegSet }}" sizes="(max-width: 1180px) 96vw, 1100px" width="{{ sl.img.width }}" height="{{ sl.img.height }}" alt="{{ sl.caption }}" decoding="async">
+          {% endif %}
+        </picture>
         <figcaption>{{ sl.caption }}</figcaption>
       </figure>
       {% endfor %}
       <button class="sl-prev" aria-label="Previous photo">‹</button>
       <button class="sl-next" aria-label="Next photo">›</button>
-      <div class="sl-dots">{% for sl in site.slides %}<button aria-label="Photo {{ loop.index }}"{% if loop.first %} class="on"{% endif %}></button>{% endfor %}</div>
+      <div class="sl-dots">{% for sl in heroSlides %}<button aria-label="Photo {{ loop.index }}"{% if loop.first %} class="on"{% endif %}></button>{% endfor %}</div>
     </div>
   </div>
 </section>

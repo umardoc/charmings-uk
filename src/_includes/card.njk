@@ -1,7 +1,7 @@
 {% macro card(p, showCat=true) %}
 <article class="card{% if p.data.rtl %} rtl{% endif %}">
   <a href="{{ p.url }}" class="card-link">
-    {% if p.data.image %}<div class="card-img"><img src="{{ p.data.image }}" alt="" loading="lazy"></div>{% endif %}
+    {% if p.data.thumb %}<div class="card-img"><picture><source type="image/webp" srcset="{{ p.data.thumb.webpSet }}" sizes="(max-width: 700px) 92vw, 360px"><img src="{{ p.data.thumb.src }}" srcset="{{ p.data.thumb.jpegSet }}" sizes="(max-width: 700px) 92vw, 360px" width="{{ p.data.thumb.width }}" height="{{ p.data.thumb.height }}" alt="" loading="lazy" decoding="async"></picture></div>{% elif p.data.image %}<div class="card-img"><img src="{{ p.data.image }}" alt="" loading="lazy"></div>{% endif %}
     <div class="card-body">
       {% if showCat and p.data.categories.length %}<span class="kicker">{{ p.data.categories[0].name }}</span>{% endif %}
       <h3 {% if p.data.titleRtl %}dir="rtl" lang="ur"{% endif %}>{{ p.data.title }}</h3>

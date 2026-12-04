@@ -43,22 +43,25 @@ if (box) {
     let i; do { i = Math.floor(Math.random() * items.length); } while (items.length > 1 && i === last);
     last = i;
     const m = items[i];
-    card.classList.remove("in"); void card.offsetWidth; card.classList.add("in");
+    card.classList.remove("in");
     if (m.type === "photo") {
       card.href = m.full;
-      card.className = "mb-card photo in";
-      card.innerHTML = `<img src="${esc(m.image)}" alt="A photo from the Charmings gallery"><span class="mb-cap">From the gallery · tap to see it large</span>`;
+      card.className = "mb-card photo";
+      card.innerHTML = `<img src="${esc(m.image)}" alt="A photo from the Charmings gallery" width="700" height="467"><span class="mb-cap">From the gallery · tap to see it large</span>`;
     } else {
       card.href = m.url;
-      card.className = "mb-card in" + (m.image ? " has-img" : "");
+      card.className = "mb-card" + (m.image ? " has-img" : "");
       card.innerHTML = (m.image ? `<div class="mb-img"><img src="${esc(m.image)}" alt=""></div>` : "") +
         `<div class="mb-text"><span class="kicker">${esc(m.section)} · ${esc(m.year)}</span>` +
         `<h3${m.titleRtl ? ' dir="rtl" lang="ur"' : ""}>${esc(m.title)}</h3>` +
         `<p class="excerpt"${m.rtl ? ' dir="rtl" lang="ur"' : ""}>${esc(m.excerpt)}</p>` +
         `<p class="byline">${esc(m.author)} · Read it →</p></div>`;
     }
+    requestAnimationFrame(() => requestAnimationFrame(() => card.classList.add("in")));
   };
-  fetch("/memory-box.json").then((r) => r.json()).then((d) => { items = d; box.hidden = false; show(); }).catch(() => {});
+  const start = () => fetch("/memory-box.json").then((r) => r.json()).then((d) => { items = d; box.hidden = false; show(); }).catch(() => {});
+  if ("requestIdleCallback" in window) window.addEventListener("load", () => requestIdleCallback(start, { timeout: 2500 }));
+  else window.addEventListener("load", () => setTimeout(start, 800));
   box.querySelector(".mb-next").addEventListener("click", show);
 }
 
@@ -67,7 +70,19 @@ const deck = document.querySelector(".slides");
 if (deck) {
   const slides = [...deck.querySelectorAll(".slide")], dots = [...deck.querySelectorAll(".sl-dots button")];
   let cur = 0, timer;
+  // photos after the first are fetched only shortly before they are shown
+  const load = (i) => {
+    const f = slides[(i + slides.length) % slides.length];
+    if (!f || f.dataset.loaded) return;
+    f.dataset.loaded = 1;
+    if (f.dataset.bg) f.style.setProperty("--bg", `url('${f.dataset.bg}')`);
+    f.querySelectorAll("[data-srcset]").forEach((el) => (el.srcset = el.dataset.srcset));
+    const im = f.querySelector("img[data-src]"); if (im) im.src = im.dataset.src;
+  };
+  slides[0].dataset.loaded = 1;
+  window.addEventListener("load", () => setTimeout(() => load(1), 1500));
   const go = (n) => {
+    load(n); load(n + 1);
     slides[cur].classList.remove("on"); dots[cur].classList.remove("on");
     cur = (n + slides.length) % slides.length;
     slides[cur].classList.add("on"); dots[cur].classList.add("on");

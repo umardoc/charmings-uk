@@ -5,9 +5,9 @@ eleventyExcludeFromCollections: true
 {%- set items = [] -%}
 [
 {%- for p in collections.posts %}
-{{ { "type": "post", "title": p.data.title, "url": p.url, "excerpt": p.data.excerpt, "image": p.data.image, "author": p.data.author, "year": p.date | year, "rtl": p.data.rtl, "titleRtl": p.data.titleRtl, "section": (p.data.categories[0].name if p.data.categories.length else "") } | dump | safe }},
+{{ { "type": "post", "title": p.data.title, "url": p.url, "excerpt": p.data.excerpt, "image": (p.data.thumb.webp if p.data.thumb else p.data.image), "author": p.data.author, "year": p.date | year, "rtl": p.data.rtl, "titleRtl": p.data.titleRtl, "section": (p.data.categories[0].name if p.data.categories.length else "") } | dump | safe }},
 {%- endfor %}
-{%- for g in gallery %}
-{{ { "type": "photo", "image": g.thumb, "full": g.full } | dump | safe }}{% if not loop.last %},{% endif %}
+{%- for g in galleryImgs %}
+{{ { "type": "photo", "image": (g.img.webp if g.img else g.thumb), "full": g.full } | dump | safe }}{% if not loop.last %},{% endif %}
 {%- endfor %}
 ]
