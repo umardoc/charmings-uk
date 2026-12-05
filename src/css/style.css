@@ -241,3 +241,5 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.2; lett
 .slide picture, .card-img picture { display: contents; }
 .masonry img { height: auto; }
 .mb-card.photo img { height: auto; }
+.signoff { margin-top: 28px; }
+.prose.rtl .subtitle, .prose.rtl p[style*="center"] { text-align: center !important; }
